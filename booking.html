@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Your Event – Nishant Events & Catering</title>
+  <meta name="description" content="Book your catering package for weddings, corporate events, or any celebration. Get instant live price estimate." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    body { background: var(--bg-section); }
+    .booking-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 2.2rem; box-shadow: var(--shadow-sm); }
+    .booking-sidebar .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 1.75rem; box-shadow: var(--shadow-sm); }
+    .incl-list { margin-top: 1.2rem; font-size: 0.83rem; color: var(--text-muted); line-height: 2; }
+    .incl-list span { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo.svg" alt="Nishant Logo">
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="packages.html" class="nav-link">Packages</a></li>
+        <li><a href="track-booking.html" class="nav-link">Track Booking</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="booking.html" class="nav-cta active">Book Now</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span class="sep">›</span> Book Your Event
+      </div>
+      <h1>Book Your <span style="color:var(--accent)">Event</span></h1>
+      <p>Fill in the details below and we'll create the perfect catering experience for you.</p>
+    </div>
+  </div>
+
+  <!-- BOOKING FORM -->
+  <section class="section">
+    <div class="container">
+      <div class="booking-layout">
+
+        <!-- FORM -->
+        <div class="booking-card">
+          <form id="bookingForm" novalidate>
+
+            <p class="form-section-title" style="margin-top:0">Event Information</p>
+
+            <div class="form-group">
+              <label for="eventType">Event Type *</label>
+              <select id="eventType" class="form-control" required>
+                <option value="">Select Event Type</option>
+                <option value="wedding">💍 Wedding &amp; Reception</option>
+                <option value="corporate">🏢 Corporate Event</option>
+                <option value="birthday">🎂 Birthday Party</option>
+                <option value="graduation">🎓 Graduation Ceremony</option>
+                <option value="festival">🎊 Festival / Pooja</option>
+                <option value="other">📅 Other</option>
+              </select>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="eventDate">Event Date *</label>
+                <input type="date" id="eventDate" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="eventTime">Event Time</label>
+                <input type="time" id="eventTime" class="form-control" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="eventVenue">Venue / Location</label>
+              <input type="text" id="eventVenue" class="form-control" placeholder="Hotel name, city, or address" />
+            </div>
+
+            <p class="form-section-title">Select Package</p>
+            <div class="pkg-select-grid">
+              <div class="pkg-opt active" data-pkg="veg" onclick="selectPkg(this,'veg')">
+                <div class="opt-icon">🌿</div>
+                <div class="opt-name">Veg</div>
+                <div class="opt-price">From ₹500/head</div>
+              </div>
+              <div class="pkg-opt" data-pkg="nonveg" onclick="selectPkg(this,'nonveg')">
+                <div class="opt-icon">🍗</div>
+                <div class="opt-name">Non-Veg</div>
+                <div class="opt-price">From ₹800/head</div>
+              </div>
+              <div class="pkg-opt" data-pkg="premium" onclick="selectPkg(this,'premium')">
+                <div class="opt-icon">👑</div>
+                <div class="opt-name">Premium</div>
+                <div class="opt-price">From ₹1,500/head</div>
+              </div>
+            </div>
+            <select id="packageSelect" style="display:none">
+              <option value="veg" selected>Veg</option>
+              <option value="nonveg">Non-Veg</option>
+              <option value="premium">Premium</option>
+            </select>
+
+            <p class="form-section-title">Guest Count</p>
+            <div class="form-group">
+              <label>Number of Guests (minimum 10) *</label>
+              <div class="counter-wrap">
+                <button type="button" class="counter-btn" onclick="adjustGuests(-10)">−</button>
+                <input type="number" id="guestsCount" class="form-control" value="50" min="10" max="10000" />
+                <button type="button" class="counter-btn" onclick="adjustGuests(10)">+</button>
+              </div>
+            </div>
+
+            <p class="form-section-title">Your Details</p>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="contactName">Full Name *</label>
+                <input type="text" id="contactName" class="form-control" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label for="contactPhone">Phone Number *</label>
+                <input type="tel" id="contactPhone" class="form-control" placeholder="+91 98765 43210" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address *</label>
+              <input type="email" id="contactEmail" class="form-control" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="specialReq">Special Requirements</label>
+              <textarea id="specialReq" class="form-control" rows="3" placeholder="Dietary restrictions, theme, extra services…"></textarea>
+            </div>
+
+            <div id="formError" class="alert alert-danger" style="display:none"></div>
+
+            <button type="submit" class="btn btn-accent btn-block btn-lg" style="margin-top:0.5rem">
+              Confirm Booking →
+            </button>
+          </form>
+        </div>
+
+        <!-- SIDEBAR SUMMARY -->
+        <div class="booking-sidebar">
+          <div class="card">
+            <div class="card-header">
+              <h3>🧾 Price Summary</h3>
+            </div>
+            <div class="card-body">
+              <div class="price-row">
+                <span>Package</span>
+                <span id="summaryPkg"><strong>🌿 Vegetarian</strong></span>
+              </div>
+              <div class="price-row">
+                <span>Guests</span>
+                <span id="summaryGuests"><strong>50 Guests</strong></span>
+              </div>
+              <div class="price-row">
+                <span>Price / head</span>
+                <span id="perHeadPrice">₹500 / person</span>
+              </div>
+              <div class="price-row">
+                <span>Subtotal</span>
+                <span id="totalPrice">₹25,000</span>
+              </div>
+              <div class="price-row">
+                <span>GST (18%)</span>
+                <span id="taxAmount">₹4,500</span>
+              </div>
+              <div class="grand-box">
+                <p>Grand Total (incl. GST)</p>
+                <div class="amount" id="grandTotal">₹29,500</div>
+              </div>
+              <div class="incl-list">
+                <span>✅ Staff, setup &amp; cleanup included</span>
+                <span>✅ Free consultation call</span>
+                <span>✅ 50% advance to confirm</span>
+                <span>✅ Cancellable up to 7 days before</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <img src="assets/logo.svg" alt="Nishant Logo">
+          </div>
+          <p>Premium catering services for every occasion. Excellence, elegance, and exceptional taste — guaranteed.</p>
+          <div class="social-links">
+            <a href="#">Fb</a>
+            <a href="#">Ig</a>
+            <a href="#">X</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="booking.html">Book Event</a></li>
+            <li><a href="track-booking.html">Track Booking</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Wedding Catering</a></li>
+            <li><a href="#">Corporate Events</a></li>
+            <li><a href="#">Private Dining</a></li>
+            <li><a href="#">Festival Catering</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="contact-info">
+            <li><i>📞</i> +91 12345 67890</li>
+            <li><i>✉️</i> hello@nishantevents.co.in</li>
+            <li><i>📍</i> Nishant Kitchens, Elite Tower<br>New Delhi, India 110001</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nishant Events & Catering Service's. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="admin/admin-login.html" style="margin-left:auto">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Pre-select from URL param
+    const urlParams = new URLSearchParams(location.search);
+    const preselect = urlParams.get('pkg');
+    if (preselect) {
+      document.querySelectorAll('.pkg-opt').forEach(o => o.classList.remove('active'));
+      const target = document.querySelector(`.pkg-opt[data-pkg="${preselect}"]`);
+      if (target) { target.classList.add('active'); document.getElementById('packageSelect').value = preselect; }
+    }
+
+    function selectPkg(el, pkg) {
+      document.querySelectorAll('.pkg-opt').forEach(o => o.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('packageSelect').value = pkg;
+      const names = { veg:'🌿 Vegetarian', nonveg:'🍗 Non-Vegetarian', premium:'👑 Premium' };
+      document.getElementById('summaryPkg').innerHTML = `<strong>${names[pkg]}</strong>`;
+      document.getElementById('packageSelect').dispatchEvent(new Event('change'));
+    }
+
+    function adjustGuests(delta) {
+      const inp = document.getElementById('guestsCount');
+      inp.value = Math.max(10, (parseInt(inp.value) || 50) + delta);
+      inp.dispatchEvent(new Event('input'));
+    }
+
+    // Set min date to today
+    document.getElementById('eventDate').min = new Date().toISOString().split('T')[0];
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const errEl  = document.getElementById('formError');
+      const name   = document.getElementById('contactName').value.trim();
+      const phone  = document.getElementById('contactPhone').value.trim();
+      const email  = document.getElementById('contactEmail').value.trim();
+      const date   = document.getElementById('eventDate').value;
+      const type   = document.getElementById('eventType').value;
+      const guests = parseInt(document.getElementById('guestsCount').value) || 0;
+
+      if (!name || !phone || !email || !date || !type || guests < 10) {
+        errEl.textContent = 'Please fill in all required fields (name, phone, email, date, event type, and at least 10 guests).';
+        errEl.style.display = 'block';
+        errEl.scrollIntoView({ behavior:'smooth', block:'center' });
+        return;
+      }
+
+      errEl.style.display = 'none';
+
+      const pkg          = document.getElementById('packageSelect').value;
+      const calc         = window._bookingCalc || { pricePerHead:500, guests:50, subtotal:25000, tax:4500, grand:29500 };
+      const packages     = getPackages();
+      const matched      = packages.find(p => p.type === pkg);
+
+      const booking = {
+        id:           generateBookingId(),
+        name, phone, email, guests,
+        eventType:    type,
+        date, pkg,
+        pkgName:      matched ? matched.name : pkg,
+        pricePerHead: calc.pricePerHead,
+        subtotal:     calc.subtotal,
+        tax:          calc.tax,
+        grandTotal:   calc.grand,
+        venue:        document.getElementById('eventVenue').value.trim(),
+        time:         document.getElementById('eventTime').value,
+        specialReq:   document.getElementById('specialReq').value.trim(),
+        status:       'pending',
+        createdAt:    new Date().toISOString()
+      };
+
+      saveBooking(booking);
+      localStorage.setItem('nis_last_booking', JSON.stringify(booking));
+      window.location.href = 'confirmation.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Packages – Nishant Events & Catering</title>
+  <meta name="description" content="Browse all catering packages — Pure Veg, Non-Veg, and Premium. Filter by type and book instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo.svg" alt="Nishant Logo">
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="packages.html" class="nav-link active">Packages</a></li>
+        <li><a href="track-booking.html" class="nav-link">Track Booking</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="booking.html" class="nav-cta">Book Now</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span class="sep">›</span> Packages
+      </div>
+      <h1>Our Catering <span style="color:var(--accent)">Packages</span></h1>
+      <p>Carefully curated menus for every occasion and budget</p>
+    </div>
+  </div>
+
+  <!-- PACKAGES -->
+  <section class="section">
+    <div class="container">
+
+      <div class="filter-strip">
+        <button class="filter-btn active" data-filter="all">All Packages</button>
+        <button class="filter-btn" data-filter="veg">🌿 Pure Veg</button>
+        <button class="filter-btn" data-filter="nonveg">🍗 Non-Veg</button>
+        <button class="filter-btn" data-filter="premium">👑 Premium</button>
+      </div>
+
+      <div class="packages-grid" id="pkgGrid">
+        <!-- Injected by JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Can't Decide? We'll Help You Choose.</h2>
+      <p>Call us for a free consultation or book any package online — changes are easy.</p>
+      <a href="booking.html" class="btn btn-accent btn-lg">Book Now</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+             <img src="assets/logo.svg" alt="Nishant Logo">
+          </div>
+          <p>Premium catering services for every occasion. Excellence, elegance, and exceptional taste — guaranteed.</p>
+          <div class="social-links">
+            <a href="#">Fb</a>
+            <a href="#">Ig</a>
+            <a href="#">X</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="booking.html">Book Event</a></li>
+            <li><a href="track-booking.html">Track Booking</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Wedding Catering</a></li>
+            <li><a href="#">Corporate Events</a></li>
+            <li><a href="#">Private Dining</a></li>
+            <li><a href="#">Festival Catering</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="contact-info">
+            <li><i>📞</i> +91 12345 67890</li>
+            <li><i>✉️</i> hello@nishantevents.co.in</li>
+            <li><i>📍</i> Nishant Kitchens, Elite Tower<br>New Delhi, India 110001</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nishant Events & Catering Service's. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="admin/admin-login.html" style="margin-left:auto">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function renderPackages(filter = 'all') {
+      const grid = document.getElementById('pkgGrid');
+      const pkgs = getPackages().filter(p => filter === 'all' || p.type === filter);
+      if (pkgs.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="icon">🍽️</div><p>No packages in this category.</p></div>`;
+        return;
+      }
+      grid.innerHTML = pkgs.map((p, i) => {
+        const badgeClass = p.type === 'premium' ? 'premium' : p.type === 'nonveg' ? 'nonveg' : 'veg';
+        const badgeText  = p.type === 'premium' ? '👑 Premium' : p.type === 'nonveg' ? '🍗 Non-Veg' : '🌿 Veg';
+        return `
+          <div class="package-card" data-category="${p.type}" style="display:flex;animation:scaleIn 0.4s ease ${i*0.06}s both">
+            <div class="pkg-img">
+              <img src="${p.image}" alt="${p.name}" />
+              <span class="pkg-badge ${badgeClass}">${badgeText}</span>
+            </div>
+            <div class="pkg-body">
+              <h3>${p.name}</h3>
+              <p class="pkg-price">₹${p.price.toLocaleString('en-IN')} <span>/ person</span></p>
+              <p class="pkg-desc">${p.desc}</p>
+              <div class="pkg-tags">${p.features.map(f => `<span class="pkg-tag">${f}</span>`).join('')}</div>
+              <a href="booking.html?pkg=${p.type}&pkgId=${p.id}" class="btn btn-accent btn-block">Book Package</a>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPackages(btn.dataset.filter);
+      });
+    });
+
+    renderPackages();
+  </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – Nishant Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    .recent-table td:first-child {
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .chart-bar-wrap {
+      margin-top: 1rem;
+    }
+
+    .chart-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.85rem;
+    }
+
+    .chart-bar .bar-label {
+      width: 100px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .bar-track {
+      flex: 1;
+      background: var(--bg-section);
+      border-radius: var(--r-full);
+      height: 10px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--r-full);
+      background: linear-gradient(to right, var(--primary), var(--accent));
+    }
+
+    .bar-val {
+      width: 50px;
+      text-align: right;
+      font-weight: 600;
+      color: var(--text);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="admin-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../assets/logo.svg" alt="Nishant Logo" style="height:48px; filter:brightness(0) invert(1);">
+        <small>Admin Panel</small>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="admin-dashboard.html" class="active"><svg class="icon" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg> Dashboard</a>
+        <a href="admin-bookings.html"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg> Bookings</a>
+        <a href="manage-packages.html"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg> Packages</a>
+        <a href="admin-invoice.html"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg> Invoices</a>
+        <a href="reports.html"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg> Reports</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="#" onclick="adminLogout();window.location.href='admin-login.html'"><svg class="icon" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg> Logout</a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1>Dashboard</h1>
+        <div style="display:flex;align-items:center;gap:1rem">
+          <span style="font-size:0.82rem;color:var(--text-muted)">👤 Admin</span>
+          <a href="../booking.html" class="btn btn-accent btn-sm" target="_blank">+ New Booking</a>
+        </div>
+      </div>
+
+      <div class="admin-content">
+
+        <!-- KPI CARDS -->
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:var(--primary-light)">📋</div>
+            <span class="kpi-num" id="kpiTotal">0</span>
+            <span class="kpi-label">Total Bookings</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:var(--warning-bg)">⏳</div>
+            <span class="kpi-num" id="kpiPending">0</span>
+            <span class="kpi-label">Pending Review</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:var(--success-bg)">✅</div>
+            <span class="kpi-num" id="kpiApproved">0</span>
+            <span class="kpi-label">Approved</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:var(--primary-light)">💰</div>
+            <span class="kpi-num" id="kpiRevenue">₹0</span>
+            <span class="kpi-label">Est. Revenue</span>
+          </div>
+        </div>
+
+        <!-- RECENT + BREAKDOWN -->
+        <div class="admin-two-col">
+
+          <!-- Recent Bookings -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Recent Bookings</h3>
+              <a href="admin-bookings.html" class="btn btn-ghost btn-sm">View All →</a>
+            </div>
+            <div class="table-wrap" style="border:none;border-radius:0">
+              <table id="recentTable">
+                <thead>
+                  <tr>
+                    <th>Booking ID</th>
+                    <th>Client</th>
+                    <th>Date</th>
+                    <th>Package</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Package Breakdown -->
+          <div class="card card-pad">
+            <h3 style="font-size:1rem;margin-bottom:1.5rem">Package Breakdown</h3>
+            <div class="chart-bar-wrap" id="pkgChart"></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script>
+    requireAdmin();
+
+    const bookings = getAllBookings();
+    const pending = bookings.filter(b => b.status === 'pending').length;
+    const approved = bookings.filter(b => b.status === 'approved').length;
+    const revenue = bookings.filter(b => b.status === 'approved').reduce((s, b) => s + (Number(b.grandTotal) || 0), 0);
+
+    document.getElementById('kpiTotal').textContent = bookings.length;
+    document.getElementById('kpiPending').textContent = pending;
+    document.getElementById('kpiApproved').textContent = approved;
+    document.getElementById('kpiRevenue').textContent = '₹' + revenue.toLocaleString('en-IN');
+
+    // Recent bookings table
+    const recent = bookings.slice(0, 8);
+    const statusBadge = s => `<span class="badge badge-${s}">${s}</span>`;
+    document.getElementById('recentBody').innerHTML = recent.map(b => `
+    <tr>
+      <td><a href="booking-details.html?id=${b.id}" style="color:var(--accent);font-weight:600">${b.id}</a></td>
+      <td>${b.name || '—'}</td>
+      <td>${b.date || '—'}</td>
+      <td>${b.pkgName || b.pkg || '—'}</td>
+      <td>${b.grandTotal ? '₹' + Number(b.grandTotal).toLocaleString('en-IN') : '—'}</td>
+      <td>${statusBadge(b.status || 'pending')}</td>
+    </tr>`).join('') || `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:2rem">No bookings yet.</td></tr>`;
+
+    // Package breakdown chart
+    const pkgCounts = { veg: 0, nonveg: 0, premium: 0 };
+    bookings.forEach(b => { if (pkgCounts[b.pkg] !== undefined) pkgCounts[b.pkg]++; });
+    const total = bookings.length || 1;
+    const pkgLabelsMap = { veg: '🌿 Veg', nonveg: '🍗 Non-Veg', premium: '👑 Premium' };
+    document.getElementById('pkgChart').innerHTML = Object.entries(pkgCounts).map(([k, v]) => `
+    <div class="chart-bar">
+      <span class="bar-label">${pkgLabelsMap[k]}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(v / total * 100)}%"></div></div>
+      <span class="bar-val">${v}</span>
+    </div>`).join('');
+  </script>
+</body>
+
+</html>

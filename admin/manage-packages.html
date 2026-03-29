@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Packages – Nishant Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    .pkg-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pkg-row:last-child {
+      border-bottom: none;
+    }
+
+    .pkg-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--r-md);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .pkg-row-info {
+      flex: 1;
+    }
+
+    .pkg-row-info h4 {
+      font-size: 0.95rem;
+    }
+
+    .pkg-row-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 900;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--r-xl);
+      padding: 2rem;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal h3 {
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="admin-shell">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../assets/logo.svg" alt="Nishant Logo" style="height:48px; filter:brightness(0) invert(1);">
+        <small>Admin Panel</small>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="admin-dashboard.html"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg> Dashboard</a>
+        <a href="admin-bookings.html"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg> Bookings</a>
+        <a href="manage-packages.html" class="active"><svg class="icon" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg> Packages</a>
+        <a href="admin-invoice.html"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg> Invoices</a>
+        <a href="reports.html"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg> Reports</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="#" onclick="adminLogout();window.location.href='admin-login.html'"><svg class="icon" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg> Logout</a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1>Manage Packages</h1>
+        <button class="btn btn-accent btn-sm" onclick="openModal()">+ Add Package</button>
+      </div>
+
+      <div class="admin-content">
+        <div class="card">
+          <div class="card-header">
+            <h3 id="pkgCount">Packages</h3>
+            <button class="btn btn-ghost btn-sm" onclick="resetPackages()">Reset to Default</button>
+          </div>
+          <div id="pkgList"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <h3 id="modalTitle">Add Package</h3>
+      <input type="hidden" id="editId" />
+      <div class="form-group"><label>Package Name *</label><input type="text" id="fName" class="form-control"
+          placeholder="Garden Delight" /></div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label>Type *</label>
+          <select id="fType" class="form-control">
+            <option value="veg">🌿 Veg</option>
+            <option value="nonveg">🍗 Non-Veg</option>
+            <option value="premium">👑 Premium</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Price / head (₹) *</label><input type="number" id="fPrice" class="form-control"
+            placeholder="500" /></div>
+      </div>
+      <div class="form-group"><label>Min. Guests</label><input type="number" id="fMin" class="form-control"
+          placeholder="50" /></div>
+      <div class="form-group"><label>Image URL</label><input type="url" id="fImg" class="form-control"
+          placeholder="https://…" /></div>
+      <div class="form-group"><label>Description</label><textarea id="fDesc" class="form-control" rows="3"></textarea>
+      </div>
+      <div id="modalErr" class="alert alert-danger" style="display:none"></div>
+      <div style="display:flex;gap:1rem;margin-top:1rem">
+        <button class="btn btn-accent" style="flex:1" onclick="savePkg()">Save Package</button>
+        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script>
+    requireAdmin();
+
+    function render() {
+      const pkgs = getPackages();
+      document.getElementById('pkgCount').textContent = `${pkgs.length} Package${pkgs.length !== 1 ? 's' : ''}`;
+      const typeBadge = { veg: '🌿 Veg', nonveg: '🍗 Non-Veg', premium: '👑 Premium' };
+      document.getElementById('pkgList').innerHTML = pkgs.map(p => `
+      <div class="pkg-row">
+        <img class="pkg-thumb" src="${p.image || 'https://via.placeholder.com/60'}" alt="${p.name}" onerror="this.src='https://placehold.co/60x60?text=Pkg'" />
+        <div class="pkg-row-info">
+          <h4>${p.name} <span class="badge" style="font-size:0.7rem;background:var(--primary-light);color:var(--primary)">${typeBadge[p.type] || p.type}</span></h4>
+          <p>₹${p.price.toLocaleString('en-IN')}/head · Min ${p.minGuests} guests</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-shrink:0">
+          <button class="btn btn-outline btn-sm" onclick='editPkg(${JSON.stringify(p)})'>Edit</button>
+          <button class="btn btn-sm" style="background:var(--danger-bg);color:var(--danger)" onclick="deletePkg('${p.id}')">Delete</button>
+        </div>
+      </div>`).join('') || `<div class="empty-state"><p>No packages. Add one above.</p></div>`;
+    }
+
+    function openModal(pkg) {
+      document.getElementById('modal').classList.add('open');
+      document.getElementById('modalErr').style.display = 'none';
+      if (!pkg) {
+        document.getElementById('modalTitle').textContent = 'Add Package';
+        document.getElementById('editId').value = '';
+        ['fName', 'fImg', 'fDesc'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('fPrice').value = '';
+        document.getElementById('fMin').value = '50';
+      }
+    }
+
+    function editPkg(p) {
+      openModal(p);
+      document.getElementById('modalTitle').textContent = 'Edit Package';
+      document.getElementById('editId').value = p.id;
+      document.getElementById('fName').value = p.name;
+      document.getElementById('fType').value = p.type;
+      document.getElementById('fPrice').value = p.price;
+      document.getElementById('fMin').value = p.minGuests || 50;
+      document.getElementById('fImg').value = p.image || '';
+      document.getElementById('fDesc').value = p.desc || '';
+    }
+
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+    function savePkg() {
+      const name = document.getElementById('fName').value.trim();
+      const price = parseInt(document.getElementById('fPrice').value);
+      if (!name || isNaN(price)) {
+        document.getElementById('modalErr').textContent = 'Name and Price are required.';
+        document.getElementById('modalErr').style.display = 'block';
+        return;
+      }
+      const pkgs = getPackages();
+      const editId = document.getElementById('editId').value;
+      const pkg = {
+        id: editId || ('pkg-' + Date.now()),
+        name, price,
+        type: document.getElementById('fType').value,
+        minGuests: parseInt(document.getElementById('fMin').value) || 50,
+        image: document.getElementById('fImg').value.trim(),
+        desc: document.getElementById('fDesc').value.trim(),
+        features: [`Min. ${document.getElementById('fMin').value || 50} Guests`, `₹${price}/head`]
+      };
+      if (editId) {
+        const idx = pkgs.findIndex(p => p.id === editId);
+        if (idx >= 0) pkgs[idx] = pkg; else pkgs.unshift(pkg);
+      } else {
+        pkgs.push(pkg);
+      }
+      savePackages(pkgs);
+      closeModal();
+      render();
+    }
+
+    function deletePkg(id) {
+      if (!confirm('Delete this package?')) return;
+      savePackages(getPackages().filter(p => p.id !== id));
+      render();
+    }
+
+    function resetPackages() {
+      if (!confirm('Reset all packages to default? This cannot be undone.')) return;
+      localStorage.removeItem('nis_packages');
+      render();
+    }
+
+    render();
+  </script>
+</body>
+
+</html>

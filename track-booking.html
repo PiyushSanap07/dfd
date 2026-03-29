@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Booking – Nishant Events & Catering</title>
+  <meta name="description" content="Track your catering booking status using your Booking ID or phone number." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    body { background: var(--bg-section); }
+    .track-wrap { max-width: 680px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+    .search-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 2.2rem; box-shadow: var(--shadow-sm); }
+    .or-divider { text-align:center; color:var(--text-light); font-size:0.82rem; margin:1rem 0; position:relative; }
+    .or-divider::before, .or-divider::after { content:''; position:absolute; top:50%; width:44%; height:1px; background:var(--border); }
+    .or-divider::before { left:0; } .or-divider::after { right:0; }
+    .result-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 2rem; box-shadow: var(--shadow-sm); margin-top: 1.5rem; display:none; }
+    .result-card.show { display:block; animation: fadeInUp 0.4s ease both; }
+    .detail-row { display:flex; justify-content:space-between; padding:0.65rem 0; border-bottom:1px solid var(--border); font-size:0.9rem; }
+    .detail-row:last-child { border-bottom:none; }
+    .detail-row .lbl { color:var(--text-muted); }
+    .detail-row .val { font-weight:600; }
+    .status-big { display:inline-flex; align-items:center; gap:0.5rem; padding:0.5rem 1.3rem; border-radius:var(--r-full); font-size:0.95rem; font-weight:700; }
+    .status-pending { background: var(--warning-bg); color: var(--warning); }
+    .status-approved { background: var(--success-bg); color: var(--success); }
+    .status-rejected { background: var(--danger-bg); color: var(--danger); }
+    .no-result { text-align:center; padding:2.5rem; color:var(--text-muted); display:none; }
+    .no-result.show { display:block; animation:fadeInUp 0.3s ease both; }
+    .multi-results { margin-top:1rem; display:none; }
+    .multi-results.show { display:block; }
+    .mini-result { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:1rem 1.2rem; margin-bottom:0.75rem; display:flex; justify-content:space-between; align-items:center; cursor:pointer; transition:var(--ease); }
+    .mini-result:hover { border-color:var(--primary); background:var(--primary-light); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo.svg" alt="Nishant Logo">
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="packages.html" class="nav-link">Packages</a></li>
+        <li><a href="track-booking.html" class="nav-link active">Track Booking</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="booking.html" class="nav-cta">Book Now</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">›</span> Track Booking</div>
+      <h1>Track Your <span style="color:var(--accent)">Booking</span></h1>
+      <p>Enter your Booking ID or phone number to check your status</p>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div style="padding:2.5rem 1rem 0">
+    <div class="track-wrap">
+
+      <div class="search-card">
+        <h3 style="margin-bottom:1.5rem;font-size:1.2rem">🔍 Find Your Booking</h3>
+
+        <!-- Search by ID -->
+        <div class="form-group">
+          <label for="searchId">Booking ID</label>
+          <div style="display:flex;gap:0.75rem">
+            <input type="text" id="searchId" class="form-control" placeholder="e.g. NIS-2026-001" style="text-transform:uppercase" />
+            <button class="btn btn-accent" onclick="searchById()" style="white-space:nowrap">Search</button>
+          </div>
+        </div>
+
+        <div class="or-divider">or</div>
+
+        <!-- Search by phone -->
+        <div class="form-group" style="margin-bottom:0">
+          <label for="searchPhone">Phone Number</label>
+          <div style="display:flex;gap:0.75rem">
+            <input type="tel" id="searchPhone" class="form-control" placeholder="e.g. 9876543210" />
+            <button class="btn btn-outline" onclick="searchByPhone()" style="white-space:nowrap">Search</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multiple results -->
+      <div class="multi-results" id="multiResults">
+        <h4 style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.75rem">Multiple bookings found — select one:</h4>
+        <div id="multiList"></div>
+      </div>
+
+      <!-- No result -->
+      <div class="no-result" id="noResult">
+        <div style="font-size:2.5rem;margin-bottom:0.75rem">🔎</div>
+        <p>No booking found with that ID or phone number.</p>
+        <a href="booking.html" class="btn btn-accent" style="margin-top:1rem">Make a Booking</a>
+      </div>
+
+      <!-- Result card -->
+      <div class="result-card" id="resultCard">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem">
+          <div>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.25rem">Booking ID</p>
+            <div style="font-family:var(--font-head);font-size:1.3rem;font-weight:700" id="rId">—</div>
+          </div>
+          <div id="rStatusBadge"></div>
+        </div>
+
+        <div class="detail-row"><span class="lbl">👤 Name</span><span class="val" id="rName">—</span></div>
+        <div class="detail-row"><span class="lbl">📞 Phone</span><span class="val" id="rPhone">—</span></div>
+        <div class="detail-row"><span class="lbl">✉️ Email</span><span class="val" id="rEmail">—</span></div>
+        <div class="detail-row"><span class="lbl">📅 Event Date</span><span class="val" id="rDate">—</span></div>
+        <div class="detail-row"><span class="lbl">🎊 Event Type</span><span class="val" id="rType">—</span></div>
+        <div class="detail-row"><span class="lbl">🍽️ Package</span><span class="val" id="rPkg">—</span></div>
+        <div class="detail-row"><span class="lbl">👥 Guests</span><span class="val" id="rGuests">—</span></div>
+        <div class="detail-row"><span class="lbl">📍 Venue</span><span class="val" id="rVenue">—</span></div>
+        <div class="detail-row"><span class="lbl">📆 Booked On</span><span class="val" id="rCreated">—</span></div>
+
+        <div style="background:var(--bg-section);border-radius:var(--r-md);padding:1rem 1.2rem;margin:1.2rem 0;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:600">💰 Estimated Total</span>
+          <span style="font-family:var(--font-head);font-size:1.4rem;color:var(--primary);font-weight:700" id="rTotal">—</span>
+        </div>
+
+        <!-- Invoice button (shown only if approved) -->
+        <div id="invoiceSection" style="display:none">
+          <div class="alert alert-success">✅ Your booking is <strong>Approved!</strong> Your invoice is now ready to view.</div>
+          <a href="invoice.html" class="btn btn-accent btn-block" id="invoiceBtn">View Invoice</a>
+        </div>
+
+        <div id="rejectedSection" style="display:none">
+          <div class="alert alert-danger">❌ Your booking was <strong>rejected</strong>. Please contact us to reschedule or book again.</div>
+          <a href="booking.html" class="btn btn-outline btn-block">Make a New Booking</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site-footer" id="contact" style="margin-top:4rem">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <img src="assets/logo.svg" alt="Nishant Logo">
+          </div>
+          <p>Premium catering services for every occasion. Excellence, elegance, and exceptional taste — guaranteed.</p>
+          <div class="social-links">
+            <a href="#">Fb</a>
+            <a href="#">Ig</a>
+            <a href="#">X</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="booking.html">Book Event</a></li>
+            <li><a href="track-booking.html">Track Booking</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Wedding Catering</a></li>
+            <li><a href="#">Corporate Events</a></li>
+            <li><a href="#">Private Dining</a></li>
+            <li><a href="#">Festival Catering</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="contact-info">
+            <li><i>📞</i> +91 12345 67890</li>
+            <li><i>✉️</i> hello@nishantevents.co.in</li>
+            <li><i>📍</i> Nishant Kitchens, Elite Tower<br>New Delhi, India 110001</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nishant Events & Catering Service's. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="admin/admin-login.html" style="margin-left:auto">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function hide(id) { document.getElementById(id).classList.remove('show'); }
+    function show(id) { document.getElementById(id).classList.add('show'); }
+
+    function showBooking(b) {
+      hide('noResult'); hide('multiResults');
+      document.getElementById('multiResults').classList.remove('show');
+      const card = document.getElementById('resultCard');
+      card.classList.add('show');
+
+      document.getElementById('rId').textContent      = b.id;
+      document.getElementById('rName').textContent    = b.name  || '—';
+      document.getElementById('rPhone').textContent   = b.phone || '—';
+      document.getElementById('rEmail').textContent   = b.email || '—';
+      document.getElementById('rDate').textContent    = b.date  || '—';
+      document.getElementById('rType').textContent    = EVENT_LABELS[b.eventType] || b.eventType || '—';
+      document.getElementById('rPkg').textContent     = PKG_LABELS[b.pkg] || b.pkg || '—';
+      document.getElementById('rGuests').textContent  = (b.guests || '—') + ' guests';
+      document.getElementById('rVenue').textContent   = b.venue || 'Not specified';
+      document.getElementById('rCreated').textContent = b.createdAt ? new Date(b.createdAt).toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }) : '—';
+      document.getElementById('rTotal').textContent   = b.grandTotal ? '₹' + Number(b.grandTotal).toLocaleString('en-IN') : '—';
+
+      const statusMap = { pending: '⏳ Pending', approved: '✅ Approved', rejected: '❌ Rejected' };
+      const statusClass= { pending:'status-pending', approved:'status-approved', rejected:'status-rejected'};
+      document.getElementById('rStatusBadge').innerHTML = `<span class="status-big ${statusClass[b.status] || 'status-pending'}">${statusMap[b.status] || b.status}</span>`;
+
+      document.getElementById('invoiceSection').style.display  = b.status === 'approved' ? 'block' : 'none';
+      document.getElementById('rejectedSection').style.display = b.status === 'rejected' ? 'block' : 'none';
+
+      if (b.status === 'approved') {
+        localStorage.setItem('nis_invoice_booking', JSON.stringify(b));
+        document.getElementById('invoiceBtn').href = 'invoice.html';
+      }
+
+      card.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+
+    function searchById() {
+      const id = document.getElementById('searchId').value.trim().toUpperCase();
+      document.getElementById('resultCard').classList.remove('show');
+      document.getElementById('noResult').classList.remove('show');
+      if (!id) return;
+      const b = getBookingById(id);
+      if (b) showBooking(b);
+      else document.getElementById('noResult').classList.add('show');
+    }
+
+    function searchByPhone() {
+      const phone = document.getElementById('searchPhone').value.trim();
+      document.getElementById('resultCard').classList.remove('show');
+      document.getElementById('noResult').classList.remove('show');
+      document.getElementById('multiResults').classList.remove('show');
+      if (!phone) return;
+      const results = getBookingsByPhone(phone);
+      if (results.length === 0) { document.getElementById('noResult').classList.add('show'); return; }
+      if (results.length === 1) { showBooking(results[0]); return; }
+      // Multiple
+      const ml = document.getElementById('multiList');
+      ml.innerHTML = results.map(b => `
+        <div class="mini-result" onclick='showBooking(${JSON.stringify(b)})'>
+          <div>
+            <div style="font-weight:600;font-size:0.9rem">${b.id}</div>
+            <div style="font-size:0.8rem;color:var(--text-muted)">${b.date} · ${b.eventType}</div>
+          </div>
+          <span class="badge badge-${b.status}">${b.status}</span>
+        </div>`).join('');
+      document.getElementById('multiResults').classList.add('show');
+    }
+
+    // Support Enter key
+    document.getElementById('searchId').addEventListener('keydown', e => { if (e.key === 'Enter') searchById(); });
+    document.getElementById('searchPhone').addEventListener('keydown', e => { if (e.key === 'Enter') searchByPhone(); });
+
+    // Auto-search if returning from confirmation
+    const fromConf = localStorage.getItem('nis_last_booking');
+    if (fromConf) {
+      try {
+        const b = JSON.parse(fromConf);
+        if (b && b.id) document.getElementById('searchId').value = b.id;
+      } catch(e) {}
+    }
+  </script>
+</body>
+</html>

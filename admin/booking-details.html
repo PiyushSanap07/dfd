@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Details – Nishant Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-row .lbl {
+      color: var(--text-muted);
+    }
+
+    .detail-row .val {
+      font-weight: 600;
+      max-width: 60%;
+      text-align: right;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .btn-approve {
+      background: var(--success);
+      color: #fff;
+      border: none;
+    }
+
+    .btn-approve:hover {
+      background: #166534;
+    }
+
+    .btn-reject {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+    }
+
+    .btn-reject:hover {
+      background: #991b1b;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="admin-shell">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../assets/logo.svg" alt="Nishant Logo" style="height:48px; filter:brightness(0) invert(1);">
+        <small>Admin Panel</small>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="admin-dashboard.html"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg> Dashboard</a>
+        <a href="admin-bookings.html" class="active"><svg class="icon" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg> Bookings</a>
+        <a href="manage-packages.html"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg> Packages</a>
+        <a href="admin-invoice.html"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg> Invoices</a>
+        <a href="reports.html"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg> Reports</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="#" onclick="adminLogout();window.location.href='admin-login.html'"><svg class="icon" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg> Logout</a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1 id="pageTitle">Booking Details</h1>
+        <a href="admin-bookings.html" class="btn btn-outline btn-sm">← All Bookings</a>
+      </div>
+
+      <div class="admin-content">
+        <div id="notFound" style="display:none" class="empty-state">
+          <div class="icon">❌</div>
+          <p>Booking not found.</p>
+          <a href="admin-bookings.html" class="btn btn-outline" style="margin-top:1rem">Back to Bookings</a>
+        </div>
+
+        <div id="detailWrap" style="display:none">
+          <div style="display:grid;grid-template-columns:1fr 340px;gap:1.5rem;align-items:start">
+
+            <!-- Details Card -->
+            <div class="card card-pad">
+              <div
+                style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+                <div>
+                  <div
+                    style="font-size:0.72rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.3rem">
+                    Booking ID</div>
+                  <div style="font-family:var(--font-head);font-size:1.4rem;font-weight:700" id="dId">—</div>
+                </div>
+                <div id="dStatusBadge"></div>
+              </div>
+
+              <h4
+                style="font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem">
+                Client Information</h4>
+              <div class="detail-row"><span class="lbl">Full Name</span><span class="val" id="dName">—</span></div>
+              <div class="detail-row"><span class="lbl">Phone</span><span class="val" id="dPhone">—</span></div>
+              <div class="detail-row"><span class="lbl">Email</span><span class="val" id="dEmail">—</span></div>
+
+              <h4
+                style="font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;margin-top:1.5rem">
+                Event Information</h4>
+              <div class="detail-row"><span class="lbl">Event Type</span><span class="val" id="dType">—</span></div>
+              <div class="detail-row"><span class="lbl">Event Date</span><span class="val" id="dDate">—</span></div>
+              <div class="detail-row"><span class="lbl">Venue</span><span class="val" id="dVenue">—</span></div>
+              <div class="detail-row"><span class="lbl">Package</span><span class="val" id="dPkg">—</span></div>
+              <div class="detail-row"><span class="lbl">Guests</span><span class="val" id="dGuests">—</span></div>
+              <div class="detail-row"><span class="lbl">Special Req.</span><span class="val" id="dSpecial">—</span>
+              </div>
+              <div class="detail-row"><span class="lbl">Booked On</span><span class="val" id="dCreated">—</span></div>
+            </div>
+
+            <!-- Action Sidebar -->
+            <div style="display:flex;flex-direction:column;gap:1.2rem">
+
+              <!-- Pricing -->
+              <div class="card card-pad">
+                <h3 style="font-size:1rem;margin-bottom:1.2rem">💰 Pricing</h3>
+                <div class="detail-row"><span class="lbl">Rate/head</span><span class="val" id="aRate">—</span></div>
+                <div class="detail-row"><span class="lbl">Subtotal</span><span class="val" id="aSub">—</span></div>
+                <div class="detail-row"><span class="lbl">GST (18%)</span><span class="val" id="aTax">—</span></div>
+                <div
+                  style="background:var(--primary-light);border-radius:var(--r-md);padding:0.9rem 1rem;display:flex;justify-content:space-between;align-items:center;margin-top:0.5rem">
+                  <span style="font-weight:600;font-size:0.9rem">Grand Total</span>
+                  <span style="font-family:var(--font-head);font-size:1.4rem;color:var(--primary);font-weight:700"
+                    id="aGrand">—</span>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="card card-pad" id="actionCard">
+                <h3 style="font-size:1rem;margin-bottom:1.2rem">📌 Actions</h3>
+                <div id="actionMsg" style="display:none"></div>
+                <div class="action-bar" id="actionBtns"></div>
+                <div id="invoiceLink" style="display:none;margin-top:1rem">
+                  <a href="admin-invoice.html" class="btn btn-outline btn-block" id="invLink">View Invoice →</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script>
+    requireAdmin();
+
+    const id = new URLSearchParams(location.search).get('id');
+    let booking = id ? getBookingById(id) : null;
+
+    if (!booking) {
+      document.getElementById('notFound').style.display = 'block';
+    } else {
+      document.getElementById('detailWrap').style.display = 'block';
+      document.getElementById('pageTitle').textContent = 'Booking: ' + booking.id;
+      render(booking);
+    }
+
+    function render(b) {
+      const fmt = n => n ? '₹' + Number(n).toLocaleString('en-IN') : '—';
+      document.getElementById('dId').textContent = b.id;
+      document.getElementById('dName').textContent = b.name || '—';
+      document.getElementById('dPhone').textContent = b.phone || '—';
+      document.getElementById('dEmail').textContent = b.email || '—';
+      document.getElementById('dType').textContent = (EVENT_LABELS && EVENT_LABELS[b.eventType]) || b.eventType || '—';
+      document.getElementById('dDate').textContent = b.date || '—';
+      document.getElementById('dVenue').textContent = b.venue || 'Not specified';
+      document.getElementById('dPkg').textContent = b.pkgName || (PKG_LABELS && PKG_LABELS[b.pkg]) || b.pkg || '—';
+      document.getElementById('dGuests').textContent = (b.guests || '—') + ' guests';
+      document.getElementById('dSpecial').textContent = b.specialReq || 'None';
+      document.getElementById('dCreated').textContent = b.createdAt ? new Date(b.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+      document.getElementById('aRate').textContent = fmt(b.pricePerHead);
+      document.getElementById('aSub').textContent = fmt(b.subtotal);
+      document.getElementById('aTax').textContent = fmt(b.tax);
+      document.getElementById('aGrand').textContent = fmt(b.grandTotal);
+
+      const statusMap = { pending: '⏳ Pending', approved: '✅ Approved', rejected: '❌ Rejected' };
+      const statusCls = { pending: 'badge-pending', approved: 'badge-approved', rejected: 'badge-rejected' };
+      document.getElementById('dStatusBadge').innerHTML = `<span class="badge ${statusCls[b.status || 'pending']}" style="font-size:0.9rem;padding:0.5rem 1.2rem">${statusMap[b.status || 'pending']}</span>`;
+
+      // Actions
+      const btns = document.getElementById('actionBtns');
+      if (b.status === 'pending') {
+        btns.innerHTML = `
+        <button class="btn btn-approve btn-lg" style="flex:1" onclick="setStatus('approved')">✅ Approve</button>
+        <button class="btn btn-reject btn-lg"  style="flex:1" onclick="setStatus('rejected')">❌ Reject</button>`;
+      } else {
+        btns.innerHTML = `<p style="color:var(--text-muted);font-size:0.88rem">This booking has been <strong>${b.status}</strong>.</p>`;
+        if (b.status === 'rejected') {
+          btns.innerHTML += `<button class="btn btn-approve" style="width:100%;margin-top:0.75rem" onclick="setStatus('approved')">Re-approve</button>`;
+        }
+      }
+
+      if (b.status === 'approved') {
+        document.getElementById('invoiceLink').style.display = 'block';
+        document.getElementById('invLink').href = `admin-invoice.html?id=${b.id}`;
+      }
+    }
+
+    function setStatus(status) {
+      const updated = updateBookingStatus(id, status);
+      booking = updated;
+
+      // Show toast
+      const msg = document.getElementById('actionMsg');
+      msg.className = status === 'approved' ? 'alert alert-success' : 'alert alert-danger';
+      msg.textContent = status === 'approved' ? '✅ Booking approved! Invoice generated.' : '❌ Booking rejected.';
+      msg.style.display = 'block';
+
+      render(updated);
+      setTimeout(() => { msg.style.display = 'none'; }, 3000);
+    }
+  </script>
+</body>
+
+</html>

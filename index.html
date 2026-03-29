@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nishant Events & Catering Service's — Premium Event Catering</title>
+  <meta name="description" content="Book premium catering services for weddings, corporate events, and all celebrations. Explore our curated packages with live pricing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo.svg" alt="Nishant Logo">
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="packages.html" class="nav-link">Packages</a></li>
+        <li><a href="track-booking.html" class="nav-link">Track Booking</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="booking.html" class="nav-cta">Book Now</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=1600')"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-label h-lbl">✨ India's Finest Event Catering</div>
+        <h1 class="h-head">Fine Food.<br /><em>Flawless</em><br />Events.</h1>
+        <p class="h-para">From intimate gatherings to grand weddings — we craft unforgettable culinary experiences tailored to your vision and taste.</p>
+        <div class="hero-actions h-acts">
+          <a href="booking.html" class="btn btn-accent btn-lg">Book Your Event</a>
+          <a href="packages.html" class="btn btn-outline btn-lg" style="color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.3);">View Packages</a>
+        </div>
+        <div class="hero-stats h-stat">
+          <div>
+            <span class="hero-stat-num" data-count="500" data-suffix="+">500+</span>
+            <span class="hero-stat-label">Events Catered</span>
+          </div>
+          <div>
+            <span class="hero-stat-num" data-count="50000" data-suffix="k+">50k+</span>
+            <span class="hero-stat-label">Happy Guests</span>
+          </div>
+          <div>
+            <span class="hero-stat-num" data-count="15" data-suffix="+">15+</span>
+            <span class="hero-stat-label">Years of Excellence</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section-sm" style="border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="chips-wrap">
+        <div class="chip"><span class="chip-icon">💍</span> Wedding Catering</div>
+        <div class="chip"><span class="chip-icon">🏢</span> Corporate Events</div>
+        <div class="chip"><span class="chip-icon">🎂</span> Birthday Parties</div>
+        <div class="chip"><span class="chip-icon">🎓</span> Graduation Feasts</div>
+        <div class="chip"><span class="chip-icon">🍽️</span> Private Dining</div>
+        <div class="chip"><span class="chip-icon">🎉</span> Festivals & Celebrations</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PACKAGES -->
+  <section class="section" id="packages">
+    <div class="container">
+      <div class="text-center mb-3">
+        <span class="section-label">Our Menus</span>
+        <h2 class="section-title">Curated <span>Packages</span></h2>
+        <p class="section-subtitle">Carefully crafted menus for every occasion and budget. All packages include setup, service staff, and cleanup.</p>
+      </div>
+
+      <div class="filter-strip">
+        <button class="filter-btn active" data-filter="all">All Packages</button>
+        <button class="filter-btn" data-filter="veg">🌿 Pure Veg</button>
+        <button class="filter-btn" data-filter="nonveg">🍗 Non-Veg</button>
+        <button class="filter-btn" data-filter="premium">👑 Premium</button>
+      </div>
+
+      <div class="packages-grid">
+
+        <div class="package-card" data-category="veg" style="display:flex">
+          <div class="pkg-img">
+            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&q=80&w=700" alt="Garden Delight" />
+            <span class="pkg-badge veg">🌿 Veg</span>
+          </div>
+          <div class="pkg-body">
+            <h3>Garden Delight</h3>
+            <p class="pkg-price">₹500 <span>/ person</span></p>
+            <p class="pkg-desc">Fresh, vibrant seasonal Indian vegetarian specialties. Perfect for pooja functions and family gatherings.</p>
+            <div class="pkg-tags">
+              <span class="pkg-tag">Min. 50 Guests</span>
+              <span class="pkg-tag">6 Main Course</span>
+              <span class="pkg-tag">4 Desserts</span>
+            </div>
+            <a href="booking.html?pkg=veg" class="btn btn-accent btn-block">Book Package</a>
+          </div>
+        </div>
+
+        <div class="package-card" data-category="veg" style="display:flex">
+          <div class="pkg-img">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=700" alt="Royal Vaishno" />
+            <span class="pkg-badge veg">🌿 Veg</span>
+          </div>
+          <div class="pkg-body">
+            <h3>Royal Vaishno</h3>
+            <p class="pkg-price">₹700 <span>/ person</span></p>
+            <p class="pkg-desc">Elevated all-vegetarian feast with live chaat counter, paneer specialties, and rich dessert platter.</p>
+            <div class="pkg-tags">
+              <span class="pkg-tag">Min. 100 Guests</span>
+              <span class="pkg-tag">10 Main Dishes</span>
+              <span class="pkg-tag">Live Counter</span>
+            </div>
+            <a href="booking.html?pkg=veg" class="btn btn-accent btn-block">Book Package</a>
+          </div>
+        </div>
+
+        <div class="package-card" data-category="nonveg" style="display:flex">
+          <div class="pkg-img">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=700" alt="Classic Feast" />
+            <span class="pkg-badge nonveg">🍗 Non-Veg</span>
+          </div>
+          <div class="pkg-body">
+            <h3>Classic Feast</h3>
+            <p class="pkg-price">₹800 <span>/ person</span></p>
+            <p class="pkg-desc">Butter chicken, biryani, full kebab platter. A crowd-pleaser for all occasions.</p>
+            <div class="pkg-tags">
+              <span class="pkg-tag">Min. 50 Guests</span>
+              <span class="pkg-tag">8 Main Dishes</span>
+              <span class="pkg-tag">BBQ Corner</span>
+            </div>
+            <a href="booking.html?pkg=nonveg" class="btn btn-accent btn-block">Book Package</a>
+          </div>
+        </div>
+
+        <div class="package-card" data-category="nonveg" style="display:flex">
+          <div class="pkg-img">
+            <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&q=80&w=700" alt="Mughlai Grand" />
+            <span class="pkg-badge nonveg">🍗 Non-Veg</span>
+          </div>
+          <div class="pkg-body">
+            <h3>Mughlai Grand</h3>
+            <p class="pkg-price">₹1,100 <span>/ person</span></p>
+            <p class="pkg-desc">Dum Biryani, Rogan Josh, Galouti Kebabs, and a full dessert bar with gulab jamun and phirni.</p>
+            <div class="pkg-tags">
+              <span class="pkg-tag">Min. 100 Guests</span>
+              <span class="pkg-tag">12 Dishes</span>
+              <span class="pkg-tag">Live Biryani</span>
+            </div>
+            <a href="booking.html?pkg=nonveg" class="btn btn-accent btn-block">Book Package</a>
+          </div>
+        </div>
+
+        <div class="package-card" data-category="premium" style="display:flex">
+          <div class="pkg-img">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&q=80&w=700" alt="Continental Elite" />
+            <span class="pkg-badge premium">👑 Premium</span>
+          </div>
+          <div class="pkg-body">
+            <h3>Continental Elite</h3>
+            <p class="pkg-price">₹1,500 <span>/ person</span></p>
+            <p class="pkg-desc">Sophisticated European-style multi-course dinner. Perfect for corporate galas and high-end weddings.</p>
+            <div class="pkg-tags">
+              <span class="pkg-tag">Min. 50 Guests</span>
+              <span class="pkg-tag">4-Course Dinner</span>
+              <span class="pkg-tag">Sommelier</span>
+            </div>
+            <a href="booking.html?pkg=premium" class="btn btn-accent btn-block">Book Package</a>
+          </div>
+        </div>
+
+        <div class="package-card" data-category="premium" style="display:flex">
+          <div class="pkg-img">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=700" alt="Maharaja Diamond" />
+            <span class="pkg-badge premium">👑 Premium</span>
+          </div>
+          <div class="pkg-body">
+            <h3>Maharaja Diamond</h3>
+            <p class="pkg-price">₹2,500 <span>/ person</span></p>
+            <p class="pkg-desc">The pinnacle of luxury. Live stations, curated international menu, personal chefs, and butler service.</p>
+            <div class="pkg-tags">
+              <span class="pkg-tag">Min. 200 Guests</span>
+              <span class="pkg-tag">6-Course Meal</span>
+              <span class="pkg-tag">Butler Service</span>
+            </div>
+            <a href="booking.html?pkg=premium" class="btn btn-accent btn-block">Book Package</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-3">
+        <a href="packages.html" class="btn btn-outline">See All Packages →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSEUS -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="text-center mb-3">
+        <span class="section-label">Why Us</span>
+        <h2 class="section-title">Why Choose <span>Nishant?</span></h2>
+        <p class="section-subtitle">Trusted by thousands of families and organisations across India</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">👨‍🍳</div>
+          <h4>Expert Chefs</h4>
+          <p>Our culinary team brings 20+ years of experience from 5-star hotels and fine dining establishments.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🌶️</div>
+          <h4>Fresh Ingredients</h4>
+          <p>We source only the freshest, locally-procured seasonal ingredients. No compromises on quality.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🎯</div>
+          <h4>Tailored Menus</h4>
+          <p>Every menu is customised to your event, dietary preferences, and cultural requirements.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🚚</div>
+          <h4>On-time Service</h4>
+          <p>We are punctual by commitment. From setup to service to cleanup — always on schedule.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container" style="max-width:100%;padding:0">
+      <div class="text-center mb-3">
+        <span class="section-label">Testimonials</span>
+        <h2 class="section-title">What Our Clients <span>Say</span></h2>
+        <p class="section-subtitle">Real experiences from real celebrations</p>
+      </div>
+      <div class="testimonials-marquee-wrap">
+        <div class="testimonials-grid">
+          <!-- Loop 1 -->
+          <div class="t-card">
+          <p>"Nishant made our wedding reception an absolute dream. The Mughlai Grand package was flawless — guests are still raving about that biryani!"</p>
+            <div class="t-author">
+              <div class="t-avatar">P</div>
+              <div><strong>Priya Sharma</strong><span>Wedding, Delhi – March 2025</span></div>
+            </div>
+          </div>
+          <div class="t-card">
+            <p>"Booked the Continental Elite for our annual corporate gala. Impeccable service, stunning presentation, and world-class food."</p>
+            <div class="t-author">
+              <div class="t-avatar">R</div>
+              <div><strong>Rajesh Mehra</strong><span>Corporate Event, Mumbai – Jan 2025</span></div>
+            </div>
+          </div>
+          <div class="t-card">
+            <p>"The Garden Delight package for our daughter's birthday was perfect. Fresh food, professional staff, and wonderful memories created."</p>
+            <div class="t-author">
+              <div class="t-avatar">S</div>
+              <div><strong>Sunita Joshi</strong><span>Birthday Party, Pune – Feb 2025</span></div>
+            </div>
+          </div>
+          <!-- Loop 2 -->
+          <div class="t-card">
+          <p>"Nishant made our wedding reception an absolute dream. The Mughlai Grand package was flawless — guests are still raving about that biryani!"</p>
+            <div class="t-author">
+              <div class="t-avatar">P</div>
+              <div><strong>Priya Sharma</strong><span>Wedding, Delhi – March 2025</span></div>
+            </div>
+          </div>
+          <div class="t-card">
+            <p>"Booked the Continental Elite for our annual corporate gala. Impeccable service, stunning presentation, and world-class food."</p>
+            <div class="t-author">
+              <div class="t-avatar">R</div>
+              <div><strong>Rajesh Mehra</strong><span>Corporate Event, Mumbai – Jan 2025</span></div>
+            </div>
+          </div>
+          <div class="t-card">
+            <p>"The Garden Delight package for our daughter's birthday was perfect. Fresh food, professional staff, and wonderful memories created."</p>
+            <div class="t-author">
+              <div class="t-avatar">S</div>
+              <div><strong>Sunita Joshi</strong><span>Birthday Party, Pune – Feb 2025</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <img src="assets/logo.svg" alt="Nishant Logo">
+          </div>
+          <p>Premium catering services for every occasion. Excellence, elegance, and exceptional taste — guaranteed.</p>
+          <div class="social-links">
+            <a href="#">Fb</a>
+            <a href="#">Ig</a>
+            <a href="#">X</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="booking.html">Book Event</a></li>
+            <li><a href="track-booking.html">Track Booking</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Wedding Catering</a></li>
+            <li><a href="#">Corporate Events</a></li>
+            <li><a href="#">Private Dining</a></li>
+            <li><a href="#">Festival Catering</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="contact-info">
+            <li><i>📞</i> +91 12345 67890</li>
+            <li><i>✉️</i> hello@nishantevents.co.in</li>
+            <li><i>📍</i> Nishant Kitchens, Elite Tower<br>New Delhi, India 110001</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nishant Events & Catering Service's. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="admin/admin-login.html" style="margin-left:auto">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Seed demo data on first visit
+    if (typeof seedDemoBookings === 'function') seedDemoBookings();
+  </script>
+</body>
+</html>
